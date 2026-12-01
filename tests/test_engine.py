@@ -273,13 +273,19 @@ class Engine(unittest.TestCase):
         out=self.root/"new"
         args=["compare",str(self.a),str(self.b),"--out",str(out)]
         orig=Path.open
+        injected=[]
         def faulty(path,*a,**kw):
-            if path==out/"index.html" and a[0]=="x":
+            # Windows temp paths can have 8.3 aliases; the CLI resolves its
+            # destination before writing. Compare canonical parent paths.
+            mode=a[0] if a else kw.get("mode","r")
+            if path.name=="index.html" and path.parent.resolve()==out.resolve() and mode=="x":
+                injected.append(path.name)
                 raise OSError("simulated full drive")
             return orig(path,*a,**kw)
         with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
             with mock.patch.object(Path,"open",faulty):
                 self.assertEqual(main(args),2)
+            self.assertEqual(injected,["index.html"])
             self.assertFalse(out.exists())
             self.assertEqual(main(args),0)
 
