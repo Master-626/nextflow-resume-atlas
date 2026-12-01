@@ -1,0 +1,11 @@
+task_id	hash	name	status	attempt	duration
+10	7f/0f03f5	SORT_WORDS (amber)	COMPLETED	1	140ms
+11	4e/b17c13	SORT_WORDS (cobalt)	COMPLETED	1	210ms
+12	4d/39d6bd	COUNT_LINES (amber)	COMPLETED	1	280ms
+13	9d/16260d	COUNT_LINES (cobalt)	COMPLETED	1	350ms
+14	bf/34cb7a	INDEX_TEXT (ochre)	COMPLETED	1	420ms
+15	50/b4e3a7	WRITE_NOTE (summary)	COMPLETED	1	490ms
+16	12/df4dc5	CHECK_TEXT (overflow)	COMPLETED	1	560ms
+17	85/40afcb	CHECK_TEXT (pilot)	COMPLETED	1	630ms
+18	d5/fd98b8	RETRY_TEST (slate)	COMPLETED	1	700ms
+19	0f/29abad	NO_DUMP (iris)	COMPLETED	1	770ms

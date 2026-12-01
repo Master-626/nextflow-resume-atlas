@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{SCRIPT_HASH}}'; style-src 'sha256-{{STYLE_HASH}}'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light"><title>Run comparison | Resume Atlas</title>
+<style>{{CSS}}</style></head>
+<body>
+<a href="#ledger" class="skip">Skip to findings</a>
+<header><div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#35469a"/><g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"><path d="M9 29V20L19 9l10 11v9" stroke="#c8e5ff"/><path d="M14 29v-7l5-6 5 6v7m-10-3h10" stroke="white"/></g></svg><span>Resume Atlas</span></div><span class="navdesc">Workflow evidence workbench</span><div class="head-actions"><span id="mode" class="mode">Local report</span><button id="guide" class="soft">Guide</button><button id="share" class="primary">Share safely</button></div></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div class="intro"><div class="edition"><span class="beacon"></span> Nextflow / run review</div><h1 id="title">Run comparison</h1><p>See what ran again, then inspect what the evidence can actually explain.</p></div>
+<div class="routes"><div class="route-caption"><span>Run alignment</span><span id="map-note"></span></div><div class="map-layout"><div class="map-labels"><span>Before</span><span>After</span></div><div id="map"></div></div><div class="route-key"><span><i class="k-done"></i>Executed</span><span><i class="k-cached"></i>Cached</span><span><i class="k-other"></i>Other</span><span><i class="k-absent"></i>Absent</span></div></div>
+</section>
+<section class="counts" aria-label="Run totals"><div><strong id="n-pair"></strong><span>Tasks before / after</span></div><div><strong id="n-run"></strong><span>Executed after</span></div><div><strong id="n-cache"></strong><span>Cached after</span></div><div><strong id="n-time"></strong><span id="time-note">Observed task time</span></div></section>
+<div id="warnings" hidden></div>
+<div class="workspace"><section id="ledger" aria-labelledby="ledger-title"><div class="shelf-title"><h2 id="ledger-title">Finding ledger</h2><span class="item-total" id="total"></span></div>
+<div class="level-bar" id="levels" aria-label="Filter by evidence strength" role="group"></div>
+<div class="filter-bar"><label class="search"><svg width="15" height="15" viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m11 11 5 5" stroke="currentColor" stroke-width="1.8"/></svg><input type="search" placeholder="Find a process, key or ID" id="query" aria-label="Search findings"></label>
+<select id="outcome-filter" aria-label="Filter by outcome"><option value="">All outcomes</option></select><select id="match-filter" aria-label="Filter by match"><option value="">All matches</option></select></div>
+<div class="ledger-head"><span>Process / identity</span><span>After</span><span>Evidence</span></div><div id="rows"></div>
+<div class="pager"><span id="range" aria-live="polite"></span><div><button id="prev" aria-label="Previous page">‹</button><button id="next" aria-label="Next page">›</button></div></div>
+<section id="group-panel" hidden><h3>Recurring changes</h3><p>The same component difference appears in these findings. A group is not a causal chain.</p><div id="groups"></div></section>
+</section>
+<aside id="inspector" aria-label="Selected finding"><div class="inspector-cap"><span class="lens"></span>Evidence inspector<span id="inspect-id"></span></div><div id="detail"></div></aside></div>
+<footer><span>Resume Atlas</span><span>Trace observations are not proof of a cache-miss cause.</span></footer>
+</main>
+<dialog id="dialog"><div class="dialog-cap"><span class="mini-brand">Resume Atlas</span><button id="close-dialog" aria-label="Close dialog">×</button></div><div id="dialog-body"></div></dialog>
+<noscript>This offline report uses JavaScript to present its findings. Use the CLI JSON export if JavaScript is disabled.</noscript>
+<script id="payload" type="application/json">{{DATA}}</script><script>{{JS}}</script></body></html>

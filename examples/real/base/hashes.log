@@ -1,0 +1,188 @@
+[SORT_WORDS (1)] cache hash: 13b24d1bf957a7bfcd5e3d48191ba9ce; mode: DEEP; entries: [
+    {
+        "hash": "19780b1ad6bf668d05b2c027512bfc8c",
+        "type": "java.util.UUID",
+        "value": "8857c61e-2deb-4ef7-8885-ff5946a896ba"
+    },
+    {
+        "hash": "f05589123bb2d3fe1e36d664a5aef3a2",
+        "type": "java.lang.String",
+        "value": "SORT_WORDS"
+    },
+    {
+        "hash": "09e215266b461872add367bd944bcac9",
+        "type": "java.lang.String",
+        "value": "    \"\"\"\n    LC_ALL=C sort \"$words\" > sorted.txt\n    \"\"\"\n"
+    },
+    {
+        "hash": "bc3da75b33246fa2e2ae0b1ef14f0ee4",
+        "type": "java.lang.String",
+        "value": "label"
+    },
+    {
+        "hash": "502382607c10cc61bf1f8ee47ea94a68",
+        "type": "java.lang.String",
+        "value": "amber"
+    },
+    {
+        "hash": "ad74ddb16107eb11d0874cf17ed2fe3c",
+        "type": "java.lang.String",
+        "value": "words"
+    },
+    {
+        "hash": "54328f82a20346198307036e9b0282cc",
+        "type": "nextflow.util.ArrayBag",
+        "value": "[FileHolder(sourceObj:/lab/verified/local/inputs/amber.txt, storePath:/lab/verified/local/inputs/amber.txt, stageName:amber.txt, sourcePath:/lab/verified/local/inputs/amber.txt)]"
+    },
+    {
+        "hash": "4f9d4b0d22865056c37fb6d9c2a04a67",
+        "type": "java.lang.String",
+        "value": "$"
+    },
+    {
+        "hash": "16fe7483905cce7a85670e43e4678877",
+        "type": "java.lang.Boolean",
+        "value": "true"
+    }
+]
+[SORT_WORDS (2)] cache hash: 578bf38e80bb899fc68c9a257269553b; mode: DEEP; entries: [
+    {
+        "hash": "19780b1ad6bf668d05b2c027512bfc8c",
+        "type": "java.util.UUID",
+        "value": "8857c61e-2deb-4ef7-8885-ff5946a896ba"
+    },
+    {
+        "hash": "f05589123bb2d3fe1e36d664a5aef3a2",
+        "type": "java.lang.String",
+        "value": "SORT_WORDS"
+    },
+    {
+        "hash": "09e215266b461872add367bd944bcac9",
+        "type": "java.lang.String",
+        "value": "    \"\"\"\n    LC_ALL=C sort \"$words\" > sorted.txt\n    \"\"\"\n"
+    },
+    {
+        "hash": "bc3da75b33246fa2e2ae0b1ef14f0ee4",
+        "type": "java.lang.String",
+        "value": "label"
+    },
+    {
+        "hash": "6b92119032f770c1ae597c8e3fbeebb5",
+        "type": "java.lang.String",
+        "value": "teal"
+    },
+    {
+        "hash": "ad74ddb16107eb11d0874cf17ed2fe3c",
+        "type": "java.lang.String",
+        "value": "words"
+    },
+    {
+        "hash": "4b8dc243537c978ddf9932c5caa96dba",
+        "type": "nextflow.util.ArrayBag",
+        "value": "[FileHolder(sourceObj:/lab/verified/local/inputs/teal.txt, storePath:/lab/verified/local/inputs/teal.txt, stageName:teal.txt, sourcePath:/lab/verified/local/inputs/teal.txt)]"
+    },
+    {
+        "hash": "4f9d4b0d22865056c37fb6d9c2a04a67",
+        "type": "java.lang.String",
+        "value": "$"
+    },
+    {
+        "hash": "16fe7483905cce7a85670e43e4678877",
+        "type": "java.lang.Boolean",
+        "value": "true"
+    }
+]
+[COUNT_LINES (1)] cache hash: b6b305032ff7b293c172c9af53a3e6a3; mode: STANDARD; entries: [
+    {
+        "hash": "19780b1ad6bf668d05b2c027512bfc8c",
+        "type": "java.util.UUID",
+        "value": "8857c61e-2deb-4ef7-8885-ff5946a896ba"
+    },
+    {
+        "hash": "7984c034f9fa679dc4c66aa6caa67e30",
+        "type": "java.lang.String",
+        "value": "COUNT_LINES"
+    },
+    {
+        "hash": "8528c07c559b6b4fcf476ed493804448",
+        "type": "java.lang.String",
+        "value": "    \"\"\"\n    wc -l < \"$sorted\" > count.txt\n    \"\"\"\n"
+    },
+    {
+        "hash": "bc3da75b33246fa2e2ae0b1ef14f0ee4",
+        "type": "java.lang.String",
+        "value": "label"
+    },
+    {
+        "hash": "6b92119032f770c1ae597c8e3fbeebb5",
+        "type": "java.lang.String",
+        "value": "teal"
+    },
+    {
+        "hash": "87ad7e557934f41a143634bf359b201e",
+        "type": "java.lang.String",
+        "value": "sorted"
+    },
+    {
+        "hash": "c69f3bceb427dac4530eb59d5ba8cf52",
+        "type": "nextflow.util.ArrayBag",
+        "value": "[FileHolder(sourceObj:/lab/verified/local/work/4c/f6acdf424a33e580d42977096ed679/sorted.txt, storePath:/lab/verified/local/work/4c/f6acdf424a33e580d42977096ed679/sorted.txt, stageName:sorted.txt, sourcePath:/lab/verified/local/work/4c/f6acdf424a33e580d42977096ed679/sorted.txt)]"
+    },
+    {
+        "hash": "4f9d4b0d22865056c37fb6d9c2a04a67",
+        "type": "java.lang.String",
+        "value": "$"
+    },
+    {
+        "hash": "16fe7483905cce7a85670e43e4678877",
+        "type": "java.lang.Boolean",
+        "value": "true"
+    }
+]
+[COUNT_LINES (2)] cache hash: 3ca8662567a0650cde82bba7c0c77473; mode: STANDARD; entries: [
+    {
+        "hash": "19780b1ad6bf668d05b2c027512bfc8c",
+        "type": "java.util.UUID",
+        "value": "8857c61e-2deb-4ef7-8885-ff5946a896ba"
+    },
+    {
+        "hash": "7984c034f9fa679dc4c66aa6caa67e30",
+        "type": "java.lang.String",
+        "value": "COUNT_LINES"
+    },
+    {
+        "hash": "8528c07c559b6b4fcf476ed493804448",
+        "type": "java.lang.String",
+        "value": "    \"\"\"\n    wc -l < \"$sorted\" > count.txt\n    \"\"\"\n"
+    },
+    {
+        "hash": "bc3da75b33246fa2e2ae0b1ef14f0ee4",
+        "type": "java.lang.String",
+        "value": "label"
+    },
+    {
+        "hash": "502382607c10cc61bf1f8ee47ea94a68",
+        "type": "java.lang.String",
+        "value": "amber"
+    },
+    {
+        "hash": "87ad7e557934f41a143634bf359b201e",
+        "type": "java.lang.String",
+        "value": "sorted"
+    },
+    {
+        "hash": "62336677e9bd447cb61399f8e863f760",
+        "type": "nextflow.util.ArrayBag",
+        "value": "[FileHolder(sourceObj:/lab/verified/local/work/91/f875d3f7943ecfb18eeb4ec71b962b/sorted.txt, storePath:/lab/verified/local/work/91/f875d3f7943ecfb18eeb4ec71b962b/sorted.txt, stageName:sorted.txt, sourcePath:/lab/verified/local/work/91/f875d3f7943ecfb18eeb4ec71b962b/sorted.txt)]"
+    },
+    {
+        "hash": "4f9d4b0d22865056c37fb6d9c2a04a67",
+        "type": "java.lang.String",
+        "value": "$"
+    },
+    {
+        "hash": "16fe7483905cce7a85670e43e4678877",
+        "type": "java.lang.Boolean",
+        "value": "true"
+    }
+]

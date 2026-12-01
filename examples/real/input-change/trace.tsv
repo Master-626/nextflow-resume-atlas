@@ -1,0 +1,5 @@
+task_id	hash	name	process	tag	status	attempt	exit	realtime	duration	workdir
+2	4c/f6acdf	SORT_WORDS (teal)	SORT_WORDS	teal	CACHED	1	0	17	120	/lab/verified/local/work/4c/f6acdf424a33e580d42977096ed679
+3	97/a228c2	COUNT_LINES (teal)	COUNT_LINES	teal	CACHED	1	0	5	79	/lab/verified/local/work/97/a228c24c1d29f57e4856e7dd3f1769
+1	ea/7ed23a	SORT_WORDS (amber)	SORT_WORDS	amber	COMPLETED	1	0	5	66	/lab/verified/local/work/ea/7ed23a5625b6a7fa2d812dd4492570
+4	13/ab07e4	COUNT_LINES (amber)	COUNT_LINES	amber	COMPLETED	1	0	7	44	/lab/verified/local/work/13/ab07e4517f816d9f0ab1569702031f

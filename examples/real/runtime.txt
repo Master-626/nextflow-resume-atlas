@@ -1,0 +1,10 @@
+
+      N E X T F L O W
+      version 25.10.2 build 10555
+      created 28-11-2025 19:24 UTC (19:24 GMT)
+      cite doi:10.1038/nbt.3820
+      http://nextflow.io
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Zulu21.54+201-CA (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Zulu21.54+201-CA (build 21.0.13.1+2-LTS, mixed mode, sharing)
+Linux 6.12.51-0-virt x86_64 GNU/Linux

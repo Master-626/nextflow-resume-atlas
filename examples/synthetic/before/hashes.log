@@ -1,0 +1,243 @@
+[SORT_WORDS (amber)] cache hash: d500d830c79acaac5c05372cb790db01; mode: STANDARD; entries: [
+  {
+    "type": "java.util.UUID",
+    "value": "synthetic-session",
+    "hash": "c8462315c9a7e5a4901034b3643d119c"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "SORT_WORDS",
+    "hash": "7a722ee9a8c32f4c2e23f89b8e5b74c8"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "sort -r",
+    "hash": "373f5172e4b1f56390a238eafdffa476"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "text",
+    "hash": "982d9e3eb996f559e633f4d194def376"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "amber",
+    "hash": "b1601f694b9d336c35fc456de5697dfd"
+  }
+]
+[SORT_WORDS (cobalt)] cache hash: 20b58d83e8bf4f27329069e5b361e2d8; mode: STANDARD; entries: [
+  {
+    "type": "java.util.UUID",
+    "value": "synthetic-session",
+    "hash": "c8462315c9a7e5a4901034b3643d119c"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "SORT_WORDS",
+    "hash": "7a722ee9a8c32f4c2e23f89b8e5b74c8"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "sort -r",
+    "hash": "373f5172e4b1f56390a238eafdffa476"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "text",
+    "hash": "982d9e3eb996f559e633f4d194def376"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "cobalt",
+    "hash": "a2bdc78162b620e9e831d1943a8320b3"
+  }
+]
+[COUNT_LINES (amber)] cache hash: ce558e7d1fcc1f4d6b396b94f0b3f581; mode: STANDARD; entries: [
+  {
+    "type": "java.util.UUID",
+    "value": "synthetic-session",
+    "hash": "c8462315c9a7e5a4901034b3643d119c"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "COUNT_LINES",
+    "hash": "7f5a4fbb255a211db523855ddc08b745"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "wc -l",
+    "hash": "7215a8a0629c68e7f2e232eb4a4170f8"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "text",
+    "hash": "982d9e3eb996f559e633f4d194def376"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "amber",
+    "hash": "b1601f694b9d336c35fc456de5697dfd"
+  }
+]
+[COUNT_LINES (cobalt)] cache hash: 33502faa9076b1fb084bef47b481639b; mode: STANDARD; entries: [
+  {
+    "type": "java.util.UUID",
+    "value": "synthetic-session",
+    "hash": "c8462315c9a7e5a4901034b3643d119c"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "COUNT_LINES",
+    "hash": "7f5a4fbb255a211db523855ddc08b745"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "wc -l",
+    "hash": "7215a8a0629c68e7f2e232eb4a4170f8"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "text",
+    "hash": "982d9e3eb996f559e633f4d194def376"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "cobalt",
+    "hash": "a2bdc78162b620e9e831d1943a8320b3"
+  }
+]
+[INDEX_TEXT (ochre)] cache hash: 1c818d0b447dc848e94777dc7cf57669; mode: STANDARD; entries: [
+  {
+    "type": "java.util.UUID",
+    "value": "synthetic-session",
+    "hash": "c8462315c9a7e5a4901034b3643d119c"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "INDEX_TEXT",
+    "hash": "a3eaab14214ca41f02c6846fa376e0d7"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "sort",
+    "hash": "646964943fd2271187dbe29287f57e02"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "text",
+    "hash": "982d9e3eb996f559e633f4d194def376"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "ochre",
+    "hash": "e05920184f7381f29f1b63f6490d1d7b"
+  }
+]
+[WRITE_NOTE (summary)] cache hash: 99a8ac0ea76793e093278f3aef5dee5a; mode: STANDARD; entries: [
+  {
+    "type": "java.util.UUID",
+    "value": "synthetic-session",
+    "hash": "c8462315c9a7e5a4901034b3643d119c"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "WRITE_NOTE",
+    "hash": "452d64523f9050dd83eb5c62eb096d10"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "echo note",
+    "hash": "3fd1fce71d428a738fb7a6417443bdc0"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "text",
+    "hash": "982d9e3eb996f559e633f4d194def376"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "summary",
+    "hash": "761b7ad8ad439b2855fcbb611331c646"
+  }
+]
+[CHECK_TEXT (overflow)] cache hash: 9c6919deba5aeafa997b23bf2cb127ee; mode: STANDARD; entries: [
+  {
+    "type": "java.util.UUID",
+    "value": "synthetic-session",
+    "hash": "c8462315c9a7e5a4901034b3643d119c"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "CHECK_TEXT",
+    "hash": "5891c828e48183ad4f4a37f14331923c"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "wc -w",
+    "hash": "b2e1e8bb400f5b410a913dba428227c5"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "text",
+    "hash": "982d9e3eb996f559e633f4d194def376"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "overflow",
+    "hash": "94fa3e5538d57f71937a85076e96fbc5"
+  }
+]
+[CHECK_TEXT (pilot)] cache hash: e126a5482e00a61c4dae12beda3a91f0; mode: STANDARD; entries: [
+  {
+    "type": "java.util.UUID",
+    "value": "synthetic-session",
+    "hash": "c8462315c9a7e5a4901034b3643d119c"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "CHECK_TEXT",
+    "hash": "5891c828e48183ad4f4a37f14331923c"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "wc -w",
+    "hash": "b2e1e8bb400f5b410a913dba428227c5"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "text",
+    "hash": "982d9e3eb996f559e633f4d194def376"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "pilot",
+    "hash": "07ae38b93d8054d84aac37039c71ad11"
+  }
+]
+[RETRY_TEST (slate)] cache hash: 5f66f3c2e61cb391483b63173cce9df0; mode: STANDARD; entries: [
+  {
+    "type": "java.util.UUID",
+    "value": "synthetic-session",
+    "hash": "c8462315c9a7e5a4901034b3643d119c"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "RETRY_TEST",
+    "hash": "88b9dcbfe1f4ec5ae3f481b95766a172"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "wc -l",
+    "hash": "7215a8a0629c68e7f2e232eb4a4170f8"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "text",
+    "hash": "982d9e3eb996f559e633f4d194def376"
+  },
+  {
+    "type": "java.lang.String",
+    "value": "slate",
+    "hash": "b62f3b3b1b40cb86438bf4d2affd121f"
+  }
+]

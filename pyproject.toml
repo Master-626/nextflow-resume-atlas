@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nextflow-resume-atlas"
+version = "1.0.0"
+description = "An offline evidence workbench for comparing two Nextflow runs"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+authors = [{name = "Resume Atlas contributors"}]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Information Analysis"]
+
+[project.scripts]
+resume-atlas = "resume_atlas.__main__:main"
+
+[tool.setuptools]
+packages = ["resume_atlas"]
+
+[tool.setuptools.package-data]
+resume_atlas = ["assets/*.css", "assets/*.js", "assets/*.html"]
