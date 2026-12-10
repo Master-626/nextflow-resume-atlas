@@ -40,9 +40,12 @@ task_id	key
 ## CLI and API
 
 ```sh
+python -m resume_atlas validate first
 python -m resume_atlas compare first second --out review-local
 python -m resume_atlas compare first second --out review-to-share --share
 ```
+
+`validate CAPTURE` checks one directory using the same loader as `compare`, including optional sidecars and acyclic edges. It prints task/edge counts on stdout and safe evidence warnings on stderr, without creating files or exposing task names or paths. Valid empty or trace-only captures return 0; missing optional evidence remains a warning. Invalid input and filesystem failures return 2. Validation does not establish cross-run identity or explain a cache miss.
 
 Output must be a new directory outside both captures. It contains `index.html` (self-contained reviewer) and `report.json` (schema `1`). A validation error returns exit code 2 without publishing partial results; correct the capture in a separate copy and rerun. Existing outputs are never overwritten. On simulated I/O failure after writing one output the CLI removes its own partial files; an OS crash/power failure may leave a partial directory, so retry with a **new** destination. CLI success returns 0.
 

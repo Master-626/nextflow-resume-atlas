@@ -1,4 +1,4 @@
-"""Optional offline browser acceptance. ATLAS_REQUIRE_BROWSER=1 turns missing SDK into failure."""
+"""Optional offline browser acceptance; ATLAS_REQUIRE_BROWSER=1 requires SDK and browser."""
 import json
 import os
 from pathlib import Path
@@ -12,9 +12,24 @@ from resume_atlas.web import render_report
 ROOT = Path(__file__).resolve().parents[1]
 DEMO = ROOT / "examples" / "synthetic"
 try:
+    from playwright.sync_api import Error as PlaywrightError
     from playwright.sync_api import sync_playwright
 except ImportError:
+    PlaywrightError = ()
     sync_playwright = None
+
+
+def _launch_chromium(playwright):
+    executable = os.getenv("ATLAS_BROWSER_EXE") or None
+    try:
+        return playwright.chromium.launch(executable_path=executable)
+    except PlaywrightError as exc:
+        # Only an absent managed download is optional. Explicit paths and
+        # other launch failures must still fail, including in required CI.
+        if (not executable and os.environ.get("ATLAS_REQUIRE_BROWSER") != "1"
+                and str(exc).startswith("BrowserType.launch: Executable doesn't exist at ")):
+            raise unittest.SkipTest("Optional Playwright Chromium executable is not installed") from exc
+        raise
 
 
 class WorkbenchBrowser(unittest.TestCase):
@@ -36,7 +51,7 @@ class WorkbenchBrowser(unittest.TestCase):
         cls.safe = json.loads((cls.path / "shared" / "report.json").read_text("utf-8"))
         cls.pw = sync_playwright().start()
         cls.addClassCleanup(cls.pw.stop)
-        cls.browser = cls.pw.chromium.launch(executable_path=os.getenv("ATLAS_BROWSER_EXE") or None)
+        cls.browser = _launch_chromium(cls.pw)
         cls.addClassCleanup(cls.browser.close)
 
     def setUp(self):

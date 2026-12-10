@@ -21,7 +21,8 @@ STATUSES = {"NEW", "SUBMITTED", "RUNNING", "COMPLETED", "FAILED", "ABORTED",
 EXECUTED = {"COMPLETED", "FAILED"}
 HEX = re.compile(r"[0-9a-fA-F]{32}\Z")
 SHORT = re.compile(r"(?:[0-9a-fA-F]{2}/[0-9a-fA-F]{6,30}|[0-9a-fA-F]{32})\Z")
-HEADER = re.compile(r"^([^\r\n]*?\s- )?\[(?P<name>[^\[\]\r\n]+)\] cache hash: "
+# Keep logger prefixes unrestricted; brackets within tags are resolved below.
+HEADER = re.compile(r"^(?P<header>(?:[^\r\n]*?\s- )?\[(?P<name>[^\r\n]+?)\]) cache hash: "
                     r"(?P<base>[0-9a-fA-F]{32}); mode: (?P<mode>[\w-]+); entries:[ \t]*", re.M)
 UNITS = {"d":86400000, "h":3600000, "m":60000, "s":1000, "ms":1}
 
@@ -117,6 +118,22 @@ class Task:
                     duration_ms=self.duration_ms)
 
 
+def _dump_name(header, fallback):
+    """Find the final outer bracket pair without mistaking a tag for a prefix."""
+    depth = 0
+    for pos in range(len(header) - 1, -1, -1):
+        if header[pos] == "]":
+            depth += 1
+        elif header[pos] == "[":
+            depth -= 1
+            if depth == 0:
+                if pos == 0 or re.search(r"\s- \Z", header[:pos]):
+                    return header[pos + 1:-1]
+                break
+    # Preserve the original prefix parser for tags with unmatched brackets.
+    return fallback
+
+
 def read_dumps(raw):
     """Accept native multiline JSON dumps (not the plaintext -dump-hashes form)."""
     records = defaultdict(list)
@@ -143,7 +160,8 @@ def read_dumps(raw):
                     or "type" not in entry or not isinstance(entry["type"], (type(None), str))):
                 raise CaptureError("hashes.log: invalid entry digest or type.")
             clean.append((entry.get("type"), entry["hash"].lower()))
-        records[m["name"]].append(Dump(m["base"].lower(), m["mode"], tuple(clean)))
+        name = _dump_name(m["header"], m["name"])
+        records[name].append(Dump(m["base"].lower(), m["mode"], tuple(clean)))
         count += 1
         if count > MAX_ROWS:
             raise CaptureError("hashes.log: too many records.")
