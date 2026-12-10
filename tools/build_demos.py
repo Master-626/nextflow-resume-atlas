@@ -4,8 +4,9 @@ from pathlib import Path
 import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from resume_atlas import compare, share_report
-from resume_atlas.web import render_report
+# Direct script execution needs the checkout root before importing the package.
+from resume_atlas import compare, share_report  # noqa: E402
+from resume_atlas.web import render_report  # noqa: E402
 
 CASES = {
     "demo.html": ("real/base", "real/input-change"),

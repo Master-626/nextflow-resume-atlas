@@ -1,6 +1,7 @@
 .gitattributes
 .github/workflows/evidence.yml
 .gitignore
+CHANGES.md
 CONTRIBUTING.md
 LICENSE
 README.md
@@ -102,10 +103,14 @@ resume_atlas/assets/workbench.js
 resume_atlas/capture.py
 resume_atlas/engine.py
 resume_atlas/web.py
+tests/test_browser_setup.py
+tests/test_capture_regressions.py
+tests/test_cli_regressions.py
 tests/test_delivery.py
 tests/test_engine.py
 tests/test_real_captures.py
 tests/test_ui_browser.py
+tests/test_validate.py
 tools/build_demos.py
 tools/build_release.py
 tools/check_edition.py
