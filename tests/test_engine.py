@@ -13,7 +13,7 @@ from unittest import mock
 
 from resume_atlas import CaptureError, compare, share_report
 from resume_atlas.__main__ import main
-from resume_atlas.capture import load_capture, milliseconds
+from resume_atlas.capture import milliseconds
 
 HERE = Path(__file__).resolve().parents[1]
 FIX = HERE / "examples" / "synthetic"
@@ -91,7 +91,8 @@ class Engine(unittest.TestCase):
         self.assertEqual((r["match"],r["changes"],len(r["after"])),("ambiguous",[],2))
 
     def test_isolated_retry_is_not_a_pair_either(self):
-        p=self.b/"trace.tsv"; t=p.read_text().replace("CHECK_TEXT (pilot)\tCACHED\t1","CHECK_TEXT (pilot)\tCACHED\t2")
+        p=self.b/"trace.tsv"
+        t=p.read_text().replace("CHECK_TEXT (pilot)\tCACHED\t1","CHECK_TEXT (pilot)\tCACHED\t2")
         write(p,t)
         self.assertEqual(self.select("CHECK_TEXT","pilot")["match"],"ambiguous")
 
@@ -129,7 +130,8 @@ class Engine(unittest.TestCase):
     def test_missing_dumps_and_partial_sidecars(self):
         (self.b/"hashes.log").unlink()
         self.assertEqual(self.select("INDEX_TEXT")["reason"],"work-hash")
-        p=self.a/"identities.tsv"; write(p,"\n".join(l for l in p.read_text().splitlines() if not l.startswith("14\t"))+"\n")
+        p=self.a/"identities.tsv"
+        write(p,"\n".join(line for line in p.read_text().splitlines() if not line.startswith("14\t"))+"\n")
         rows=[r for r in self.report()["rows"] if r["process"]=="INDEX_TEXT"]
         self.assertTrue(all(r["match"]!="paired" for r in rows))
 
@@ -144,16 +146,19 @@ class Engine(unittest.TestCase):
         self.assertEqual(self.select("SORT_WORDS","amber")["reason"],"layout")
 
     def test_duplicate_log_names_never_linked(self):
-        p=self.b/"hashes.log"; write(p,p.read_text()+p.read_text())
+        p=self.b/"hashes.log"
+        write(p,p.read_text()+p.read_text())
         self.assertEqual(self.select("SORT_WORDS","amber")["level"],"unknown")
 
     def test_malformed_recognized_log_fails_closed(self):
-        p=self.b/"hashes.log"; write(p,p.read_text()[:-15])
+        p=self.b/"hashes.log"
+        write(p,p.read_text()[:-15])
         with self.assertRaisesRegex(CaptureError,"invalid entries"):
             self.report()
 
     def test_corrupt_or_foreign_sidecars(self):
-        p=self.b/"edges.tsv"; write(p,"upstream_id\tdownstream_id\n99\t800\n")
+        p=self.b/"edges.tsv"
+        write(p,"upstream_id\tdownstream_id\n99\t800\n")
         with self.assertRaisesRegex(CaptureError,"edge"):
             self.report()
         write(p,"upstream_id\tdownstream_id\n72\t71\n71\t72\n")
@@ -179,7 +184,8 @@ class Engine(unittest.TestCase):
             self.report()
 
     def test_symbolic_link_rejected_if_supported(self):
-        p=self.a/"trace.tsv"; p.rename(self.a/"payload.tsv")
+        p=self.a/"trace.tsv"
+        p.rename(self.a/"payload.tsv")
         try:
             p.symlink_to(self.a/"payload.tsv")
         except OSError:
@@ -195,7 +201,8 @@ class Engine(unittest.TestCase):
     def test_never_executes_follows_inputs_or_mutates_captures(self):
         marker=self.root/"must-not-exist"
         script=f"from pathlib import Path\nPath({str(marker)!r}).touch()"
-        write(self.b/"setup.py",script); write(self.b/"main.nf",script)
+        write(self.b/"setup.py",script)
+        write(self.b/"main.nf",script)
         before=[digest_files(p) for p in (self.a,self.b)]
         with mock.patch("subprocess.Popen",side_effect=AssertionError("subprocess forbidden")), \
              mock.patch("socket.socket",side_effect=AssertionError("network forbidden")):
@@ -204,16 +211,23 @@ class Engine(unittest.TestCase):
         self.assertEqual(before,[digest_files(p) for p in (self.a,self.b)])
 
     def test_share_sentinels_in_every_data_bearing_surface(self):
-        path="/private/ATLAS_abs_784"; token="ATLAS_CREDENTIAL_784"; sample="ATLAS_sample_784"
-        param="ATLAS_parameter_784"; command="ATLAS_command_784"
+        path="/private/ATLAS_abs_784"
+        token="ATLAS_CREDENTIAL_784"
+        sample="ATLAS_sample_784"
+        param="ATLAS_parameter_784"
+        command="ATLAS_command_784"
         for root in self.a,self.b:
-            p=root/"trace.tsv"; text=p.read_text().replace("SORT_WORDS","SecretProcess").replace("amber",sample)
-            lines=text.splitlines(); lines[0]+="\tworkdir\tscript\tparams"
+            p=root/"trace.tsv"
+            text=p.read_text().replace("SORT_WORDS","SecretProcess").replace("amber",sample)
+            lines=text.splitlines()
+            lines[0]+="\tworkdir\tscript\tparams"
             for i in range(1,len(lines)):
                 lines[i]+="\t"+path+"\t"+command+"\t"+param
             write(p,"\n".join(lines)+"\n")
-            p=root/"identities.tsv"; write(p,p.read_text().replace("amber",token))
-            p=root/"hashes.log"; write(p,p.read_text().replace("SORT_WORDS","SecretProcess").replace("amber",sample).replace("synthetic-session",path).replace("sort -r",command))
+            p=root/"identities.tsv"
+            write(p,p.read_text().replace("amber",token))
+            p=root/"hashes.log"
+            write(p,p.read_text().replace("SORT_WORDS","SecretProcess").replace("amber",sample).replace("synthetic-session",path).replace("sort -r",command))
         local=self.report()
         shared=self.report(share=True)
         s=json.dumps(shared,ensure_ascii=False)
@@ -291,7 +305,8 @@ class Engine(unittest.TestCase):
 
     def test_cli_invalid_input_then_recovery_new_dir_and_no_overwrite(self):
         out=self.root/"report"
-        p=self.b/"trace.tsv"; old=p.read_bytes()
+        p=self.b/"trace.tsv"
+        old=p.read_bytes()
         write(p,"bad\n")
         args=["compare",str(self.a),str(self.b),"--out",str(out),"--share"]
         with contextlib.redirect_stderr(io.StringIO()),contextlib.redirect_stdout(io.StringIO()):
