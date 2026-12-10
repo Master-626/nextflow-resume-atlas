@@ -19,7 +19,9 @@ def render_report(report: dict, share: dict | None = None) -> str:
     if share is not None and share.get("sharing") != "redacted":
         raise ValueError("Share data must be the engine's redacted projection")
     root = files("resume_atlas").joinpath("assets")
-    read = lambda name: root.joinpath(name).read_text(encoding="utf-8")
+    def read(name):
+        return root.joinpath(name).read_text(encoding="utf-8")
+
     css, js = read("workbench.css"), read("workbench.js")
     payload = json.dumps([report, share], ensure_ascii=True, separators=(",", ":"),
                          allow_nan=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
