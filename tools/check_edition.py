@@ -1,7 +1,6 @@
 """Black-box offline rehearsal: clean extraction, two reviewers, failed import, deterministic rebuild."""
 import hashlib
 import json
-import os
 from pathlib import Path
 import shutil
 import subprocess
