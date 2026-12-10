@@ -2,6 +2,7 @@
 
 import contextlib
 import io
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -40,7 +41,12 @@ class SymlinkLoopErrors(unittest.TestCase):
         self.assertNotIn(str(self.root), stderr.getvalue())
         self.assertNotIn(self.loop.name, stderr.getvalue())
         self.assertTrue(self.loop.is_symlink())
-        self.assertEqual(self.loop.readlink(), self.loop)
+        target = str(self.loop.readlink())
+        expected = str(self.loop)
+        if os.name == "nt":
+            target = target.removeprefix("\\\\?\\")
+            expected = expected.removeprefix("\\\\?\\")
+        self.assertEqual(os.path.normcase(target), os.path.normcase(expected))
         for capture in (self.before, self.after):
             self.assertEqual(
                 (capture / "trace.tsv").read_text(encoding="utf-8"),
