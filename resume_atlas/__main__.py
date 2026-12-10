@@ -5,10 +5,19 @@ import sys
 from pathlib import Path
 
 from . import CaptureError, __version__, compare, share_report
+from .capture import load_capture
+
+
+def _resolve_path(path):
+    try:
+        return path.resolve()
+    except RuntimeError:
+        # Python 3.10–3.12 raise RuntimeError rather than OSError for symlink loops.
+        raise CaptureError("Cannot resolve a path containing a symbolic-link loop.") from None
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="resume-atlas",description="Compare two static Nextflow capture directories offline.")
+    parser = argparse.ArgumentParser(prog="resume-atlas",description="Validate or compare static Nextflow capture directories offline.")
     parser.add_argument("--version",action="version",version="%(prog)s "+__version__)
     sub = parser.add_subparsers(dest="cmd",required=True)
     cmd = sub.add_parser("compare",help="write a self-contained reviewer and deterministic JSON")
@@ -17,10 +26,18 @@ def main(argv=None):
     cmd.add_argument("--out",type=Path,required=True,help="new output directory outside both captures")
     cmd.add_argument("--share",action="store_true",help="write only the redacted sharing projection")
     cmd.add_argument("--trust-tags",action="store_true",help="assert nonnumeric display tags are stable within each process")
+    validate = sub.add_parser("validate", help="check one capture without creating a report")
+    validate.add_argument("capture", type=Path, help="capture directory containing trace.tsv and optional sidecars")
     args = parser.parse_args(argv)
     try:
-        dest = args.out.resolve()
-        if any(dest.is_relative_to(i.resolve()) for i in (args.before,args.after)) or ".nextflow" in dest.parts:
+        if args.cmd == "validate":
+            capture = load_capture(args.capture)
+            print(f"Resume Atlas: valid capture; {len(capture.tasks)} tasks; {len(capture.edges)} dependency edges.")
+            for warning in capture.warnings:
+                print("resume-atlas: warning: " + warning, file=sys.stderr)
+            return 0
+        dest = _resolve_path(args.out)
+        if any(dest.is_relative_to(_resolve_path(i)) for i in (args.before,args.after)) or ".nextflow" in dest.parts:
             raise CaptureError("--out must be outside capture and .nextflow directories.")
         if dest.exists() or args.out.is_symlink():
             raise CaptureError("--out already exists; choose a new directory. No files overwritten.")
